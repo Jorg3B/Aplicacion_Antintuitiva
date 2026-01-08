@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Verificación</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+    <style>
+      body {
+        background-color: #ffffff; /* BLANCO CLÍNICO */
+        color: #000000; /* TEXTO NEGRO */
+        margin: 0;
+        font-family: "Courier New", Courier, monospace; /* FUENTE BUROCRÁTICA */
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      /* PANTALLA DE INICIO */
+      #start-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: normal;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+      }
+
+      button {
+        background: transparent;
+        border: 2px solid black;
+        color: black;
+        padding: 15px 40px;
+        font-family: inherit;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+      }
+
+      button:hover {
+        background: black;
+        color: white;
+      }
+
+      /* CONTENEDOR DEL JUEGO */
+      #game-container {
+        display: none; /* Oculto al inicio */
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* LOG SIMPLE ARRIBA */
+      #status-bar {
+        width: 480px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #666;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      canvas {
+        border: 1px solid #000; /* Borde fino y elegante */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="start-screen">
+      <h1>SISTEMA DE GESTIÓN DE ACCESO</h1>
+      <button onclick="iniciarSistema()">INGRESAR AL SISTEMA</button>
+      <p style="margin-top: 20px; font-size: 10px; color: #999">
+        v.4.0.2 - SOLO PERSONAL AUTORIZADO
+      </p>
+    </div>
+
+    <div id="game-container">
+      <div id="status-bar">
+        <span id="sys-status">EN ESPERA...</span>
+        <span>SECURE_CONNECTION: FALSE</span>
+      </div>
+    </div>
+
+    <script src="sketch.js"></script>
+
+    <script>
+      // Función simple para ocultar el inicio y mostrar el juego
+      function iniciarSistema() {
+        document.getElementById("start-screen").style.display = "none";
+        document.getElementById("game-container").style.display = "flex";
+        // Avisamos a p5 que arranque el juego
+        window.iniciarP5();
+      }
+    </script>
+  </body>
+</html>
